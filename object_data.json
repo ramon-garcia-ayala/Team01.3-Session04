@@ -1,35 +1,40 @@
 {
   "projectId": "3d70848e9c",
-  "objectId": "09ad3e976bd698508ff39ba7de6236be",
+  "objectId": "dfadf4939f67b128a70e155a4ce16967",
   "data": {
-    "id": "09ad3e976bd698508ff39ba7de6236be",
-    "area": 128620.75389269921,
-    "units": "m",
-    "volume": 1324594.8214904869,
-    "__closure": {
-      "13d6c3319e878a1014651c90bd28230a": 2,
-      "289239badeb74a026a2986e38e7f5fb4": 2,
-      "406194aae44f706cc7f7bdf0cb1d56b5": 2,
-      "6bf18e25bbd6feffe5a33888ad56a87f": 2,
-      "85810e8834f576a011e3bea9865acb1c": 1,
-      "9e07fecbb4397672321ebce6c5384e45": 2,
-      "a0880cbd65d32e3afcbf08b8f94ec116": 2,
-      "a4b5911b3087adf28ee4e1de8056de0e": 1,
-      "ab0e20242e170e73cdddd2790d69cdad": 2
-    },
-    "displayValue": [
+    "id": "dfadf4939f67b128a70e155a4ce16967",
+    "area": 317567.99714088446,
+    "bbox": null,
+    "faces": [
       {
         "__closure": null,
-        "referencedId": "a4b5911b3087adf28ee4e1de8056de0e",
+        "referencedId": "860105b6257c968a3250f8784f4c9e45",
         "speckle_type": "reference"
       }
     ],
-    "encodedValue": {
-      "__closure": null,
-      "referencedId": "85810e8834f576a011e3bea9865acb1c",
-      "speckle_type": "reference"
+    "units": "m",
+    "colors": [],
+    "volume": 2667007.950618742,
+    "vertices": [
+      {
+        "__closure": null,
+        "referencedId": "8cdfaacc2f88b273cff8efee456335e5",
+        "speckle_type": "reference"
+      },
+      {
+        "__closure": null,
+        "referencedId": "793509fcef97f477d1fce2bef8ee9997",
+        "speckle_type": "reference"
+      }
+    ],
+    "__closure": {
+      "793509fcef97f477d1fce2bef8ee9997": 1,
+      "860105b6257c968a3250f8784f4c9e45": 1,
+      "8cdfaacc2f88b273cff8efee456335e5": 1
     },
-    "speckle_type": "Objects.Geometry.BrepX",
-    "applicationId": "5079cd52-d716-403b-be58-0b53a70e9cf3"
+    "speckle_type": "Objects.Geometry.Mesh",
+    "applicationId": "b9d615be-0234-4aad-ae3d-025a575e26fa",
+    "vertexNormals": [],
+    "textureCoordinates": []
   }
 }

@@ -13,7 +13,7 @@ from gql import gql
 
 # TODO: Replace with your project and object IDs
 PROJECT_ID = "3d70848e9c"
-OBJECT_ID = "09ad3e976bd698508ff39ba7de6236be"
+OBJECT_ID = "dfadf4939f67b128a70e155a4ce16967"
 
 
 def query_object_data_graphql(client, project_id: str, object_id: str) -> dict:
