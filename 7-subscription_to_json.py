@@ -27,7 +27,7 @@ OBJECT_ID = "dfadf4939f67b128a70e155a4ce16967"
 
 
 # -----------------------------------------------------------------------------------------------------------------------
-# GENERATE REPORT
+# 1. GENERATE REPORT
 # -----------------------------------------------------------------------------------------------------------------------
 
 def generate_json_report(client, project_id: str, object_id: str, version_message: str):
@@ -99,74 +99,3 @@ def generate_json_report(client, project_id: str, object_id: str, version_messag
 # 2. SUBSCRIPTION AND MAIN LOOP (Logic from Script 1)
 # -------------------------------------------------------------------------
 
-# IMPORTANT NOTE: I modified the query to request 'referencedObject'.
-# This is the ID we need to download the new data.
-subscription_query = gql("""
-    subscription ProjectVersionsUpdated($projectId: String!) {
-        projectVersionsUpdated(id: $projectId) {
-            id
-            type
-            version {
-                id
-                message
-                createdAt
-                referencedObject 
-            }
-        }
-    }
-""")
-
-async def main_loop():
-    # 1. Prepare HTTP client for downloads (used by the report generator)
-    # This client authenticates via main.get_client() as in your original script
-    http_client = get_client()
-    
-    # 2. Prepare WebSocket transport for listening
-    transport = WebsocketsTransport(
-        url="wss://app.speckle.systems/graphql",
-        init_payload={"Authorization": f"Bearer {YOUR_TOKEN}"}
-    )
-
-    async with Client(transport=transport, fetch_schema_from_transport=False) as session:
-        print(f"🔌 Connected to Speckle WebSocket")
-        print(f"📡 Listening for changes in project: {PROJECT_ID}")
-        print("   Waiting for new version... (Make a change in Speckle to test)")
-        print("   Press Ctrl+C to stop.\n")
-
-        try:
-            async for result in session.subscribe(
-                subscription_query,
-                variable_values={"projectId": PROJECT_ID}
-            ):
-                print("\n🔔 EVENT DETECTED: Version Update")
-                
-                data = result.get("projectVersionsUpdated")
-                
-                # Check if the event type is 'CREATED' (a new version was pushed)
-                if data and data.get('type') == 'CREATED':
-                    version_info = data.get('version')
-                    
-                    # THIS IS WHERE THE MAGIC HAPPENS
-                    # Extract the ID of the object containing the new geometry
-                    new_object_id = version_info.get('referencedObject')
-                    commit_msg = version_info.get('message')
-                    
-                    print(f"   Version message: {commit_msg}")
-                    print(f"   New Object ID: {new_object_id}")
-                    
-                    # Call the report function immediately
-                    if new_object_id:
-                        generate_json_report(http_client, PROJECT_ID, new_object_id, commit_msg)
-                    else:
-                        print("   ⚠️ The version did not contain a Referenced Object ID.")
-                
-        except asyncio.CancelledError:
-            print("\n👋 Subscription cancelled.")
-        except Exception as e:
-            print(f"\n❌ Connection error: {e}")
-
-if __name__ == "__main__":
-    try:
-        asyncio.run(main_loop())
-    except KeyboardInterrupt:
-        print("\n👋 Script stopped by user.")
