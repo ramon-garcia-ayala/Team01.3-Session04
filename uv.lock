@@ -183,12 +183,14 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "dotenv" },
+    { name = "gql", extra = ["websockets"] },
     { name = "specklepy" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "dotenv", specifier = ">=0.9.9" },
+    { name = "gql", extras = ["websockets"], specifier = ">=3.5.0" },
     { name = "specklepy", specifier = ">=3.2.3" },
 ]
 
