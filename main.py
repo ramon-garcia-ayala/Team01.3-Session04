@@ -38,6 +38,19 @@ def get_client() -> SpeckleClient:
 
 if __name__ == "__main__":
     # Test authentication when running this script directly
-    client = get_client()
-    user = client.active_user.get()
-    print(f"OK Logged in as {user.name} on {client.url}")
+    print("🔐 Testing authentication...")
+    try:
+        test_client = get_client()
+        user = test_client.active_user.get()
+        print(f"✅ Authenticated as: {user.name}")
+        print(f"✅ Server: {test_client.url}")
+
+         # Test a project ID
+        print("\n📋 Testing project ID validity...")
+        project_id = "YOUR_PROJECT_ID_HERE"
+        test_project_id(project_id)
+    except Exception as e:
+        print(f"❌ Auth error: {e}")
+        exit(1)
+
+

@@ -1,0 +1,44 @@
+{
+  "report_generated_at": "2026-02-15_14-58-41",
+  "trigger_event": "New Version Commit",
+  "commit_message": "Update",
+  "project_id": "3d70848e9c",
+  "root_object_id": "dfadf4939f67b128a70e155a4ce16967",
+  "speckle_type": "Objects.Geometry.Mesh",
+  "model_properties": {
+    "id": "dfadf4939f67b128a70e155a4ce16967",
+    "area": 317567.99714088446,
+    "bbox": null,
+    "faces": [
+      {
+        "__closure": null,
+        "referencedId": "860105b6257c968a3250f8784f4c9e45",
+        "speckle_type": "reference"
+      }
+    ],
+    "units": "m",
+    "colors": [],
+    "volume": 2667007.950618742,
+    "vertices": [
+      {
+        "__closure": null,
+        "referencedId": "8cdfaacc2f88b273cff8efee456335e5",
+        "speckle_type": "reference"
+      },
+      {
+        "__closure": null,
+        "referencedId": "793509fcef97f477d1fce2bef8ee9997",
+        "speckle_type": "reference"
+      }
+    ],
+    "__closure": {
+      "793509fcef97f477d1fce2bef8ee9997": 1,
+      "860105b6257c968a3250f8784f4c9e45": 1,
+      "8cdfaacc2f88b273cff8efee456335e5": 1
+    },
+    "speckle_type": "Objects.Geometry.Mesh",
+    "applicationId": "b9d615be-0234-4aad-ae3d-025a575e26fa",
+    "vertexNormals": [],
+    "textureCoordinates": []
+  }
+}

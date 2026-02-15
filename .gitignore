@@ -205,3 +205,11 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# Ignore environment files containing secrets
+.env
+*.env
+
+# Optional: ignore local virtual environments
+.venv/
